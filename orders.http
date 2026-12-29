@@ -1,0 +1,32 @@
+@host = http://localhost:5001
+@customer = 11111111-1111-1111-1111-111111111111
+@product = 22222222-2222-2222-2222-222222222222
+# Cole aqui o id devolvido pela criação do pedido
+@order = 00000000-0000-0000-0000-000000000000
+
+### Criar pedido
+POST {{host}}/orders
+Content-Type: application/json
+
+{ "customerId": "{{customer}}", "currency": "BRL" }
+
+### Adicionar item (execute duas vezes: a quantidade soma)
+POST {{host}}/orders/{{order}}/items
+Content-Type: application/json
+
+{ "productId": "{{product}}", "unitPrice": 199.90, "currency": "BRL", "quantity": 1 }
+
+### Consultar
+GET {{host}}/orders/{{order}}
+
+### Remover item
+DELETE {{host}}/orders/{{order}}/items/{{product}}
+
+### Confirmar
+POST {{host}}/orders/{{order}}/confirm
+
+### Enviar
+POST {{host}}/orders/{{order}}/ship
+
+### Cancelar (depois de enviado, devolve 422)
+POST {{host}}/orders/{{order}}/cancel
