@@ -65,3 +65,7 @@ Comece sempre pelo teste. Passar um dado novo por `OrderUseCases` é normal. Se 
 | `EnsureCreated` cria o banco | Migrations |
 | Sem autenticação | Autenticação e autorização |
 | Um único contexto delimitado | Vários, conforme o negócio |
+
+## Licença
+
+[MIT](LICENSE)
